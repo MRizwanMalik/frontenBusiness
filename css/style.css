@@ -1,0 +1,658 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+header {
+    background-color: #2c3e50;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+header nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+header nav button {
+    padding: 10px 20px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+header nav button:hover {
+    background-color: #2980b9;
+}
+
+.content-section {
+    background: white;
+    border-radius: 8px;
+    padding: 25px;
+    margin: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    display: none;
+}
+
+.active-section {
+    display: block;
+}
+
+h2 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-size: 24px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+.form-container {
+    margin-bottom: 25px;
+}
+
+.input-group {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.input-group input, .input-group select, .input-group textarea {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    flex: 1;
+    min-width: 200px;
+    font-size: 16px;
+}
+
+.btn {
+    padding: 12px 20px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: #2980b9;
+}
+
+.btn-success {
+    background-color: #2ecc71;
+}
+
+.btn-success:hover {
+    background-color: #27ae60;
+}
+
+.btn-danger {
+    background-color: #e74c3c;
+}
+
+.btn-danger:hover {
+    background-color: #c0392b;
+}
+
+.btn-warning {
+    background-color: #f39c12;
+}
+
+.btn-warning:hover {
+    background-color: #e67e22;
+}
+
+.btn-info {
+    background-color: #17a2b8;
+}
+
+.btn-info:hover {
+    background-color: #138496;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 16px;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background-color: #f8f9fa;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+tr:hover {
+    background-color: #f5f5f5;
+}
+
+.action-btn {
+    padding: 8px 12px;
+    margin: 0 5px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    color: white;
+    font-size: 14px;
+}
+
+.edit-btn {
+    background-color: #f39c12;
+}
+
+.delete-btn {
+    background-color: #e74c3c;
+}
+
+.view-btn {
+    background-color: #3498db;
+}
+
+.payment-btn {
+    background-color: #2ecc71;
+}
+
+.details-btn {
+    background-color: #9b59b6;
+}
+
+.sales-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.customer-select, .item-select {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.customer-select label, .item-select label {
+    font-weight: bold;
+    min-width: 80px;
+}
+
+.cart-container {
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.cart-container h3 {
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+.payment-section {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.amount-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.amount-row span {
+    font-weight: bold;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    overflow: auto;
+}
+
+.modal-content {
+    background-color: white;
+    margin: 5% auto;
+    padding: 30px;
+    border-radius: 8px;
+    width: 80%;
+    max-width: 800px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.bill-content {
+    padding: 30px;
+    font-family: Arial, sans-serif;
+}
+
+.bill-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #333;
+    padding-bottom: 20px;
+}
+
+.bill-header h2 {
+    color: #2c3e50;
+    margin: 0;
+    border: none;
+    font-size: 28px;
+}
+
+.bill-company-info {
+    text-align: right;
+}
+
+.bill-company-info p {
+    margin: 5px 0;
+}
+
+.bill-customer {
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+}
+
+.bill-customer h3 {
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.bill-items {
+    width: 100%;
+    margin: 20px 0;
+    border-collapse: collapse;
+}
+
+.bill-items th, .bill-items td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+.bill-items th {
+    background-color: #f2f2f2;
+}
+
+.bill-summary {
+    margin-top: 25px;
+    text-align: right;
+    border-top: 2px solid #333;
+    padding-top: 15px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.bill-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.text-success {
+    color: #2ecc71;
+    font-weight: bold;
+}
+
+.text-danger {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+.payment-section .input-group {
+    margin-bottom: 15px;
+}
+
+.payment-section .input-group label {
+    min-width: 120px;
+    font-weight: bold;
+}
+
+.payment-section .input-group select {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+/* Salesman Section Styles */
+.salesman-details {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.salesman-summary, .salesman-expenses {
+    flex: 1;
+    min-width: 300px;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.salesman-summary h3, .salesman-expenses h3 {
+    margin-bottom: 15px;
+    color: #2c3e50;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* Report Styles */
+.report-results {
+    margin-top: 20px;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.report-results table {
+    margin-top: 15px;
+}
+
+.report-options {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.database-section {
+    margin-top: 20px;
+}
+
+.database-section h3 {
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+.tab-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.tab-buttons button {
+    padding: 10px 15px;
+    background-color: #e0e0e0;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.tab-buttons button.active {
+    background-color: #3498db;
+    color: white;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Recovery Person Section */
+.recovery-summary {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.recovery-card {
+    flex: 1;
+    min-width: 200px;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+.recovery-card h3 {
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.recovery-card .amount {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.recovery-card .positive {
+    color: #2ecc71;
+}
+
+.recovery-card .negative {
+    color: #e74c3c;
+}
+
+/* Inventory Types */
+.inventory-type-selector {
+    margin-bottom: 20px;
+}
+
+.inventory-type-selector select {
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+/* Chart Container */
+.chart-container {
+    width: 100%;
+    height: 400px;
+    margin: 20px 0;
+}
+
+/* Supplier Management */
+.supplier-management {
+    margin-top: 20px;
+}
+
+.supplier-form {
+    margin-bottom: 20px;
+}
+
+/* Notes Section */
+.notes-section {
+    margin-top: 15px;
+}
+
+.notes-section textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    min-height: 80px;
+    resize: vertical;
+}
+
+/* Customer Details Modal */
+.customer-details-modal {
+    max-width: 900px;
+}
+
+.customer-info, .supplier-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.customer-transactions, .supplier-transactions {
+    margin-top: 20px;
+}
+
+.transaction-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.transaction-table th, .transaction-table td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.transaction-table th {
+    background-color: #f2f2f2;
+}
+
+/* Bank Account Section */
+.bank-account-section {
+    margin-top: 30px;
+}
+
+.bank-summary {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.bank-card {
+    flex: 1;
+    min-width: 200px;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+.bank-card h3 {
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.bank-card .amount {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+/* Weight Information */
+.weight-info {
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+.weight-info p {
+    margin: 5px 0;
+}
+
+@media (max-width: 768px) {
+    .input-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 10% auto;
+        padding: 20px;
+    }
+    
+    header nav {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    header nav button {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    
+    .salesman-details {
+        flex-direction: column;
+    }
+    
+    .recovery-summary {
+        flex-direction: column;
+    }
+    
+    .customer-info, .supplier-info {
+        grid-template-columns: 1fr;
+    }
+    
+    .bank-summary {
+        flex-direction: column;
+    }
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #bill-modal, #bill-modal * {
+        visibility: visible;
+    }
+    #bill-modal {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: auto;
+        margin: 0;
+        padding: 0;
+    }
+    .bill-actions {
+        display: none;
+    }
+}

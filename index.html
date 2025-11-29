@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-store"></i> Business Management System - Abdullah Hafiz Traders</h1>
+        <nav>
+            <button onclick="showSection('inventory')"><i class="fas fa-boxes"></i> Inventory</button>
+            <button onclick="showSection('customers')"><i class="fas fa-users"></i> Customers</button>
+            <button onclick="showSection('suppliers')"><i class="fas fa-truck"></i> Suppliers</button>
+            <button onclick="showSection('sales')"><i class="fas fa-shopping-cart"></i> Sales</button>
+            <button onclick="showSection('salesman')"><i class="fas fa-user-tie"></i> Salesman</button>
+            <button onclick="showSection('recovery-person')"><i class="fas fa-hand-holding-usd"></i> Recovery Person</button>
+            <button onclick="showSection('bank-account')"><i class="fas fa-university"></i> Bank Account</button>
+            <button onclick="showSection('reports')"><i class="fas fa-chart-bar"></i> Reports</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Inventory Section -->
+        <section id="inventory" class="content-section active-section">
+            <h2><i class="fas fa-boxes"></i> Inventory Management</h2>
+            
+            <div class="inventory-type-selector">
+                <select id="inventory-type" onchange="switchInventoryType()">
+                    <option value="retail">Retail Inventory</option>
+                    <option value="main">Main Inventory</option>
+                </select>
+            </div>
+            
+            <!-- Retail Inventory -->
+            <div id="retail-inventory" class="inventory-type">
+                <div class="form-container">
+                    <div class="input-group">
+                        <input type="text" id="item-name" placeholder="Item Name">
+                        <input type="number" id="item-price" placeholder="Price" step="0.01">
+                        <input type="number" id="item-quantity" placeholder="Quantity">
+                        <button onclick="addNewItem()" class="btn"><i class="fas fa-plus"></i> Add Item</button>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table id="inventory-table">
+                        <thead>
+                            <tr>
+                                <th width="5%">ID</th>
+                                <th width="20%">Item Name</th>
+                                <th width="15%">Price</th>
+                                <th width="15%">Quantity</th>
+                                <th width="15%">Value</th>
+                                <th width="30%">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Inventory items will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Main Inventory -->
+            <div id="main-inventory" class="inventory-type" style="display: none;">
+                <h3>Supplier Items</h3>
+                <div class="form-container">
+                    <div class="input-group">
+                        <select id="supplier-stock">
+                            <option value="">Select Supplier</option>
+                        </select>
+                        <input type="text" id="supplier-item" placeholder="Item Name">
+                        <input type="number" id="supplier-quantity" placeholder="Quantity">
+                        <input type="number" id="supplier-price" placeholder="Price" step="0.01">
+                        <input type="number" id="supplier-weight" placeholder="Weight per unit" step="0.01">
+                        <button onclick="addSupplierItem()" class="btn"><i class="fas fa-plus"></i> Add Supplier Item</button>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table id="supplier-table">
+                        <thead>
+                            <tr>
+                                <th width="5%">ID</th>
+                                <th width="15%">Supplier</th>
+                                <th width="15%">Item</th>
+                                <th width="10%">Price</th>
+                                <th width="10%">Quantity</th>
+                                <th width="10%">Weight/Unit</th>
+                                <th width="10%">Total Weight</th>
+                                <th width="10%">Value</th>
+                                <th width="15%">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Supplier items will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="stock-transfer">
+                    <h3>Stock Transfer to Customer</h3>
+                    <div class="input-group">
+                        <select id="transfer-supplier">
+                            <option value="">Select Supplier</option>
+                        </select>
+                        <select id="transfer-item">
+                            <option value="">Select Item</option>
+                        </select>
+                        <select id="transfer-type" onchange="toggleTransferCustomer()">
+                            <option value="retailer">Retailer</option>
+                            <option value="customer">Customer</option>
+                        </select>
+                        <select id="transfer-customer">
+                            <option value="">Select Customer</option>
+                        </select>
+                        <input type="number" id="transfer-quantity" placeholder="Quantity">
+                        <input type="number" id="transfer-price" placeholder="Price" step="0.01">
+                        <input type="number" id="transfer-weight" placeholder="Weight per bag" step="0.01">
+                    </div>
+                    <div class="input-group">
+                        <textarea id="transfer-notes" placeholder="Transfer Notes"></textarea>
+                        <button onclick="transferStockToCustomer()" class="btn"><i class="fas fa-exchange-alt"></i> Transfer Stock</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customers Section -->
+        <section id="customers" class="content-section">
+            <h2><i class="fas fa-users"></i> Customer Management</h2>
+            <div class="form-container">
+                <div class="input-group">
+                    <input type="text" id="customer-name" placeholder="Customer Name">
+                    <input type="number" id="customer-phone" placeholder="Phone">
+                    <input type="text" id="customer-address" placeholder="Address">
+                    <input type="date" id="customer-date" placeholder="Date">
+                    <input type="number" id="customer-balance" placeholder="Initial Balance" step="0.01">
+                    <button onclick="addNewCustomer()" class="btn"><i class="fas fa-user-plus"></i> Add Customer</button>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <table id="customers-table">
+                    <thead>
+                        <tr>
+                            <th width="5%">ID</th>
+                            <th width="15%">Name</th>
+                            <th width="15%">Phone</th>
+                            <th width="20%">Address</th>
+                            <th width="15%">Balance</th>
+                            <th width="10%">Date</th>
+                            <th width="20%">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Customers will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Suppliers Section -->
+        <section id="suppliers" class="content-section">
+            <h2><i class="fas fa-truck"></i> Supplier Management</h2>
+            <div class="form-container">
+                <div class="input-group">
+                    <input type="text" id="supplier-name" placeholder="Supplier Name">
+                    <input type="number" id="supplier-contact" placeholder="Contact No">
+                    <input type="text" id="supplier-address" placeholder="Address">
+                    <input type="date" id="supplier-date" placeholder="Date">
+                    <input type="number" id="supplier-balance" placeholder="Initial Balance" step="0.01">
+                    <button onclick="addNewSupplier()" class="btn"><i class="fas fa-plus"></i> Add Supplier</button>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <table id="suppliers-table">
+                    <thead>
+                        <tr>
+                            <th width="5%">ID</th>
+                            <th width="20%">Name</th>
+                            <th width="15%">Contact</th>
+                            <th width="20%">Address</th>
+                            <th width="10%">Balance</th>
+                            <th width="10%">Date</th>
+                            <th width="20%">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Suppliers will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Sales Section -->
+        <section id="sales" class="content-section">
+            <h2><i class="fas fa-shopping-cart"></i> Create New Sale</h2>
+            <div class="sales-container">
+                <div class="input-group">
+                    <input type="date" id="sale-date" placeholder="Date">
+                    <select id="sale-customer">
+                        <option value="">Select Customer</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <select id="sale-item" onchange="updateSalePrice()">
+                        <option value="">Select Item</option>
+                    </select>
+                    <input type="number" id="sale-quantity" placeholder="Qty" min="1" value="1">
+                    <input type="number" id="sale-price" placeholder="Price" step="0.01">
+                    <button onclick="addToCart()" class="btn"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                </div>
+                
+                <div class="cart-container">
+                    <h3><i class="fas fa-shopping-basket"></i> Sale Items</h3>
+                    <table id="cart-table">
+                        <thead>
+                            <tr>
+                                <th width="35%">Item</th>
+                                <th width="15%">Price</th>
+                                <th width="15%">Qty</th>
+                                <th width="15%">Total</th>
+                                <th width="20%">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Cart items will appear here -->
+                        </tbody>
+                    </table>
+                    
+                    <div class="payment-section">
+                        <div class="amount-row">
+                            <span>Total:</span>
+                            <span id="cart-total">0.00</span>
+                        </div>
+                        <div class="input-group">
+                            <label for="payment-method">Payment Method:</label>
+                            <select id="payment-method">
+                                <option value="cash">Cash</option>
+                                <option value="account">Account</option>
+                            </select>
+                        </div>
+                        <div class="amount-row">
+                            <label for="payment-amount">Payment Amount:</label>
+                            <input type="number" id="payment-amount" placeholder="Amount paid" step="0.01">
+                        </div>
+                        <div class="amount-row">
+                            <span>Balance:</span>
+                            <span id="cart-balance">0.00</span>
+                        </div>
+                        <button onclick="completeSale()" class="btn btn-success"><i class="fas fa-check"></i> Complete Sale</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Salesman Section -->
+        <section id="salesman" class="content-section">
+            <h2><i class="fas fa-user-tie"></i> Salesman Dashboard</h2>
+            <div class="form-container">
+                <div class="input-group">
+                    <input type="date" id="salesman-date" placeholder="Date">
+                    <button onclick="startNewDay()" class="btn"><i class="fas fa-play"></i> Start New Day</button>
+                </div>
+            </div>
+            
+            <div class="salesman-details">
+                <div class="salesman-summary">
+                    <h3><i class="fas fa-info-circle"></i> Day Summary</h3>
+                    <div class="summary-row">
+                        <span>Date:</span>
+                        <span id="current-day-date">-</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Total Sales:</span>
+                        <span id="total-sales">0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Total Expenses:</span>
+                        <span id="total-expenses">0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Cash Payments:</span>
+                        <span id="total-cash-payments">0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Amount to Bank:</span>
+                        <span id="amount-to-bank">0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Remaining Amount:</span>
+                        <span id="remaining-amount">0.00</span>
+                    </div>
+                </div>
+                
+                <div class="salesman-expenses">
+                    <h3><i class="fas fa-receipt"></i> Add Expense</h3>
+                    <div class="input-group">
+                        <input type="text" id="expense-description" placeholder="Description">
+                        <input type="number" id="expense-amount" placeholder="Amount" step="0.01">
+                        <button onclick="addExpense()" class="btn"><i class="fas fa-plus"></i> Add Expense</button>
+                    </div>
+                    
+                    <h3><i class="fas fa-list"></i> Today's Expenses</h3>
+                    <table id="expenses-table">
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Amount</th>
+                                <th>Time</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Expenses will appear here -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="manual-sale-entry">
+                    <h3><i class="fas fa-hand-holding-usd"></i> Add Manual Sale</h3>
+                    <div class="input-group">
+                        <input type="number" id="manual-sale-amount" placeholder="Sale Amount" step="0.01">
+                        <button onclick="addManualSale()" class="btn"><i class="fas fa-plus"></i> Add Sale</button>
+                    </div>
+                    
+                    <h3><i class="fas fa-money-bill"></i> Add Cash Payment</h3>
+                    <div class="input-group">
+                        <input type="number" id="cash-payment-amount" placeholder="Cash Payment Amount" step="0.01">
+                        <button onclick="addCashPayment()" class="btn"><i class="fas fa-plus"></i> Add Cash Payment</button>
+                    </div>
+                    
+                    <h3><i class="fas fa-university"></i> Send to Bank</h3>
+                    <div class="input-group">
+                        <input type="number" id="bank-amount" placeholder="Amount to Bank" step="0.01">
+                        <button onclick="sendToBank()" class="btn btn-info"><i class="fas fa-paper-plane"></i> Send to Bank</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recovery Person Section -->
+        <section id="recovery-person" class="content-section">
+            <h2><i class="fas fa-hand-holding-usd"></i> Recovery Person Dashboard</h2>
+            
+            <div class="form-container">
+                <div class="input-group">
+                    <input type="date" id="recovery-date" placeholder="Date">
+                    <button onclick="startRecoveryDay()" class="btn"><i class="fas fa-play"></i> Start Recovery Day</button>
+                </div>
+            </div>
+            
+            <div class="recovery-summary">
+                <div class="recovery-card">
+                    <h3>Total Recovered</h3>
+                    <div class="amount positive" id="total-recovered">0.00</div>
+                    <p>Amount collected from customers</p>
+                </div>
+                <div class="recovery-card">
+                    <h3>Total Paid to Suppliers</h3>
+                    <div class="amount negative" id="total-paid-suppliers">0.00</div>
+                    <p>Amount paid to suppliers</p>
+                </div>
+                <div class="recovery-card">
+                    <h3>Recovery Expenses</h3>
+                    <div class="amount negative" id="total-recovery-expenses">0.00</div>
+                    <p>Expenses during recovery</p>
+                </div>
+                <div class="recovery-card">
+                    <h3>Remaining Amount</h3>
+                    <div class="amount" id="recovery-remaining">0.00</div>
+                    <p>Amount to be distributed</p>
+                </div>
+            </div>
+            
+            <div class="recovery-details">
+                <div class="recovery-actions">
+                    <div class="input-group">
+                        <select id="recovery-customer">
+                            <option value="">Select Customer</option>
+                        </select>
+                        <input type="number" id="recovery-amount" placeholder="Recovery Amount" step="0.01">
+                        <button onclick="addRecovery()" class="btn"><i class="fas fa-hand-holding-usd"></i> Add Recovery</button>
+                    </div>
+                    
+                    <div class="input-group">
+                        <select id="supplier-payment">
+                            <option value="">Select Supplier</option>
+                        </select>
+                        <input type="number" id="supplier-payment-amount" placeholder="Payment Amount" step="0.01">
+                        <select id="payment-account">
+                            <option value="abdullah">Abdullah Account</option>
+                            <option value="haji">Haji Account</option>
+                            <option value="cash">Cash</option>
+                        </select>
+                        <button onclick="addSupplierPayment()" class="btn"><i class="fas fa-money-bill-wave"></i> Add Supplier Payment</button>
+                    </div>
+                    
+                    <div class="input-group">
+                        <input type="text" id="recovery-expense-description" placeholder="Expense Description">
+                        <input type="number" id="recovery-expense-amount" placeholder="Expense Amount" step="0.01">
+                        <button onclick="addRecoveryExpense()" class="btn"><i class="fas fa-receipt"></i> Add Expense</button>
+                    </div>
+                    
+                    <div class="input-group">
+                        <input type="number" id="recovery-bank-amount" placeholder="Amount to Bank" step="0.01">
+                        <button onclick="sendRecoveryToBank()" class="btn btn-info"><i class="fas fa-paper-plane"></i> Send to Bank</button>
+                    </div>
+                </div>
+                
+                <div class="recovery-tables">
+                    <div class="table-container">
+                        <h3>Today's Recoveries</h3>
+                        <table id="recoveries-table">
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Amount</th>
+                                    <th>Time</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Recoveries will appear here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="table-container">
+                        <h3>Today's Supplier Payments</h3>
+                        <table id="supplier-payments-table">
+                            <thead>
+                                <tr>
+                                    <th>Supplier</th>
+                                    <th>Amount</th>
+                                    <th>Account</th>
+                                    <th>Time</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Supplier payments will appear here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="table-container">
+                        <h3>Today's Recovery Expenses</h3>
+                        <table id="recovery-expenses-table">
+                            <thead>
+                                <tr>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                    <th>Time</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Recovery expenses will appear here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bank Account Section -->
+        <section id="bank-account" class="content-section">
+            <h2><i class="fas fa-university"></i> Bank Account Management</h2>
+            
+            <div class="bank-summary">
+                <div class="bank-card">
+                    <h3>Total Balance</h3>
+                    <div class="amount positive" id="total-bank-balance">0.00</div>
+                    <p>Current bank account balance</p>
+                </div>
+                <div class="bank-card">
+                    <h3>Total Deposits</h3>
+                    <div class="amount positive" id="total-deposits">0.00</div>
+                    <p>Total amount deposited</p>
+                </div>
+                <div class="bank-card">
+                    <h3>Total Withdrawals</h3>
+                    <div class="amount negative" id="total-withdrawals">0.00</div>
+                    <p>Total amount withdrawn</p>
+                </div>
+            </div>
+            
+            <div class="form-container">
+                <div class="input-group">
+                    <input type="date" id="bank-date" placeholder="Date">
+                    <select id="bank-transaction-type">
+                        <option value="deposit">Deposit</option>
+                        <option value="withdrawal">Withdrawal</option>
+                    </select>
+                    <input type="number" id="bank-amount-input" placeholder="Amount" step="0.01">
+                    <select id="bank-source">
+                        <option value="salesman">Salesman</option>
+                        <option value="recovery">Recovery Person</option>
+                        <option value="customer">Customer Payment</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <input type="text" id="bank-description" placeholder="Description">
+                    <button onclick="addBankTransaction()" class="btn"><i class="fas fa-plus"></i> Add Transaction</button>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <h3>Bank Transaction History</h3>
+                <table id="bank-transactions-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Source</th>
+                            <th>Description</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Bank transactions will appear here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Reports Section -->
+        <section id="reports" class="content-section">
+            <h2><i class="fas fa-chart-bar"></i> Reports</h2>
+            <div class="report-options">
+                <button onclick="generateInventoryReport()" class="btn"><i class="fas fa-box"></i> Inventory Report</button>
+                <button onclick="generateMainInventoryReport()" class="btn"><i class="fas fa-warehouse"></i> Main Inventory Report</button>
+                <button onclick="generateSalesReport()" class="btn"><i class="fas fa-chart-line"></i> Sales Report</button>
+                <button onclick="generateCustomerReport()" class="btn"><i class="fas fa-users"></i> Customer Balances</button>
+                <button onclick="generateSupplierReport()" class="btn"><i class="fas fa-truck"></i> Supplier Report</button>
+                <button onclick="generateSalesmanReport()" class="btn"><i class="fas fa-user-tie"></i> Salesman Report</button>
+                <button onclick="generateRecoveryReport()" class="btn"><i class="fas fa-hand-holding-usd"></i> Recovery Report</button>
+                <button onclick="generateBankReport()" class="btn"><i class="fas fa-university"></i> Bank Report</button>
+                <button onclick="generateMonthlySalesReport()" class="btn"><i class="fas fa-calendar"></i> Monthly Sales</button>
+                <button onclick="generateInventoryHistoryReport()" class="btn"><i class="fas fa-history"></i> Inventory History</button>
+                <button onclick="generateStockTransferReport()" class="btn"><i class="fas fa-exchange-alt"></i> Stock Transfer History</button>
+            </div>
+            
+            <div id="report-results" class="report-results">
+                <!-- Reports will be displayed here -->
+            </div>
+            
+            <div id="sales-chart-container" class="chart-container" style="display: none;">
+                <canvas id="sales-chart"></canvas>
+            </div>
+        </section>
+
+        <!-- Bill/Invoice Modal -->
+        <div id="bill-modal" class="modal">
+            <div class="modal-content bill-content">
+                <div class="bill-header">
+                    <h2>Abdullah Hafiz Traders</h2>
+                    <div class="bill-company-info">
+                        <p><strong>Invoice #:</strong> <span id="invoice-number"></span></p>
+                        <p><strong>Date:</strong> <span id="invoice-date"></span></p>
+                    </div>
+                </div>
+                
+                <div class="bill-customer">
+                    <h3>Bill To:</h3>
+                    <p id="bill-customer-name"></p>
+                    <p id="bill-customer-phone"></p>
+                    <p id="bill-customer-address"></p>
+                </div>
+                
+                <table class="bill-items">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Price</th>
+                            <th>Qty</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bill-items">
+                        <!-- Bill items will be loaded here -->
+                    </tbody>
+                </table>
+                
+                <div class="bill-summary">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="bill-subtotal">0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Amount Paid:</span>
+                        <span id="bill-paid">0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Balance Due:</span>
+                        <span id="bill-balance">0.00</span>
+                    </div>
+                </div>
+                
+                <div class="bill-notes">
+                    <p><strong>NOTES:</strong></p>
+                    <p>Thank you for your business!</p>
+                </div>
+                
+                <div class="bill-actions">
+                    <button onclick="printBill()" class="btn"><i class="fas fa-print"></i> Print Bill</button>
+                    <button onclick="downloadBill()" class="btn"><i class="fas fa-download"></i> Download</button>
+                    <button onclick="closeModal('bill-modal')" class="btn"><i class="fas fa-times"></i> Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer Details Modal -->
+        <div id="customer-details-modal" class="modal">
+            <div class="modal-content customer-details-modal">
+                <h2>Customer Details</h2>
+                <div id="customer-details-content">
+                    <!-- Customer details will be loaded here -->
+                </div>
+                <div class="bill-actions">
+                    <button onclick="closeModal('customer-details-modal')" class="btn"><i class="fas fa-times"></i> Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Supplier Details Modal -->
+        <div id="supplier-details-modal" class="modal">
+            <div class="modal-content customer-details-modal">
+                <h2>Supplier Details</h2>
+                <div id="supplier-details-content">
+                    <!-- Supplier details will be loaded here -->
+                </div>
+                <div class="bill-actions">
+                    <button onclick="closeModal('supplier-details-modal')" class="btn"><i class="fas fa-times"></i> Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Modal -->
+        <div id="payment-modal" class="modal">
+            <div class="modal-content">
+                <h2>Customer Payment</h2>
+                <div class="input-group">
+                    <label for="payment-customer">Customer:</label>
+                    <select id="payment-customer">
+                        <option value="">Select Customer</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="payment-amount-input">Amount:</label>
+                    <input type="number" id="payment-amount-input" placeholder="Payment amount" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label for="payment-method-input">Method:</label>
+                    <select id="payment-method-input">
+                        <option value="cash">Cash</option>
+                        <option value="account">Account</option>
+                    </select>
+                </div>
+                <div class="bill-actions">
+                    <button onclick="processPayment()" class="btn btn-success"><i class="fas fa-check"></i> Process Payment</button>
+                    <button onclick="closeModal('payment-modal')" class="btn"><i class="fas fa-times"></i> Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Supplier Payment Modal -->
+        <div id="supplier-payment-modal" class="modal">
+            <div class="modal-content">
+                <h2>Supplier Payment</h2>
+                <div class="input-group">
+                    <label for="supplier-payment-customer">Supplier:</label>
+                    <select id="supplier-payment-customer">
+                        <option value="">Select Supplier</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="supplier-payment-amount-input">Amount:</label>
+                    <input type="number" id="supplier-payment-amount-input" placeholder="Payment amount" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label for="supplier-payment-method-input">Method:</label>
+                    <select id="supplier-payment-method-input">
+                        <option value="cash">Cash</option>
+                        <option value="account">Account</option>
+                    </select>
+                </div>
+                <div class="bill-actions">
+                    <button onclick="processSupplierPayment()" class="btn btn-success"><i class="fas fa-check"></i> Process Payment</button>
+                    <button onclick="closeModal('supplier-payment-modal')" class="btn"><i class="fas fa-times"></i> Cancel</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</body>
+</html>
